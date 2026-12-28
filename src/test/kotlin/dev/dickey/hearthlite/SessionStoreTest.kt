@@ -43,8 +43,8 @@ class SessionStoreTest {
     }
 
     @Test
-    fun `missing folder means empty; delete removes`() {
-        val store = SessionStore(tmp.root.resolve("nope"))
+    fun `missing folder means empty and delete removes`() {
+        val store = SessionStore(tmp.root.toPath().resolve("nope"))
         assertEquals(emptyList<Session>(), store.list())
         assertNull(store.load("ghost"))
         val real = SessionStore(tmp.root.toPath())

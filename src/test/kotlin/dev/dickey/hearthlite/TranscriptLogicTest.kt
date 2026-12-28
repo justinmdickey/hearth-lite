@@ -33,7 +33,7 @@ class TranscriptLogicTest {
     }
 
     @Test
-    fun `a failed run leaves the note; a good run is silent`() {
+    fun `a failed run leaves the note and a good run is silent`() {
         var messages = TranscriptLogic.appendUser(emptyList(), "hi", 1)
         messages = TranscriptLogic.applyEvent(messages, AgentEvent.Delta("work"), 2)
         val failed = TranscriptLogic.applyEvent(messages, AgentEvent.Done(ok = false, note = "Exited with 1"), 3)
