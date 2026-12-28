@@ -18,7 +18,6 @@ dependencies {
     implementation(compose.foundation)
     implementation(compose.material3)
     implementation(compose.ui)
-    implementation(compose.uiToolingPreview)
     implementation(libs.serialization.json)
     implementation(libs.coroutines.core)
     testImplementation(libs.junit)
