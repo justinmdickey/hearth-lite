@@ -8,12 +8,12 @@ import org.junit.Test
 
 class TranscriptLogicTest {
 
-    private fun msg(role: String, text: String) = ChatMessage(role, text, 0)
+    private fun msg(role: String, text: String, atMs: Long = 0) = ChatMessage(role, text, atMs)
 
     @Test
     fun `sending adds the user line and an empty assistant line`() {
         val out = TranscriptLogic.appendUser(emptyList(), "hi", 5)
-        assertEquals(listOf(msg("user", "hi"), msg("assistant", "")), out)
+        assertEquals(listOf(msg("user", "hi", 5), msg("assistant", "", 5)), out)
     }
 
     @Test
@@ -21,7 +21,7 @@ class TranscriptLogicTest {
         var messages = TranscriptLogic.appendUser(emptyList(), "hi", 1)
         messages = TranscriptLogic.applyEvent(messages, AgentEvent.Delta("Hel"), 2)
         messages = TranscriptLogic.applyEvent(messages, AgentEvent.Delta("lo"), 3)
-        assertEquals(listOf(msg("user", "hi"), msg("assistant", "Hello")), messages)
+        assertEquals(listOf(msg("user", "hi", 1), msg("assistant", "Hello", 1)), messages)
     }
 
     @Test

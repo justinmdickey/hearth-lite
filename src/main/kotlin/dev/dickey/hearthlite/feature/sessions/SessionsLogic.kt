@@ -35,8 +35,8 @@ object SessionsLogic {
 
     /** A new session starts named after its folder; the owner can rename later. */
     fun defaultTitle(folder: String): String {
-        val trimmed = folder.trimEnd('/', '\\')
+        val trimmed = folder.trim().trimEnd('/', '\\')
         val name = trimmed.substringAfterLast('/').substringAfterLast('\\')
-        return name.ifEmpty { trimmed }.ifEmpty { "Session" }
+        return name.ifBlank { trimmed }.ifBlank { "Session" }
     }
 }
