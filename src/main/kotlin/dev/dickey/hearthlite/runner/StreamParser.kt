@@ -22,7 +22,7 @@ object StreamParser {
         val obj = runCatching { json.parseToJsonElement(trimmed).jsonObject }.getOrNull() ?: return emptyList()
         return when (obj.string("type")) {
             "assistant" -> assistantEvents(obj)
-            "result" -> listOf(Done(ok = obj.bool("is_error") != true, note = obj.string("result").orEmpty()))
+            "result" -> listOf(AgentEvent.Done(ok = obj.bool("is_error") != true, note = obj.string("result").orEmpty()))
             else -> emptyList()
         }
     }
@@ -33,8 +33,8 @@ object StreamParser {
         return content.mapNotNull { item ->
             val part = item.jsonObject
             when (part.string("type")) {
-                "text" -> part.string("text")?.takeIf { it.isNotEmpty() }?.let { Delta(it) }
-                "tool_use" -> Tool(name = part.string("name").orEmpty(), detail = toolDetail(part))
+                "text" -> part.string("text")?.takeIf { it.isNotEmpty() }?.let { AgentEvent.Delta(it) }
+                "tool_use" -> AgentEvent.Tool(name = part.string("name").orEmpty(), detail = toolDetail(part))
                 else -> null
             }
         }

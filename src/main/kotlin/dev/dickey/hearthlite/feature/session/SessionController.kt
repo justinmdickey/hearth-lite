@@ -6,6 +6,7 @@ import dev.dickey.hearthlite.model.Session
 import dev.dickey.hearthlite.runner.AgentEvent
 import dev.dickey.hearthlite.runner.AgentRunner
 import java.nio.file.Path
+import java.nio.file.Paths
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,7 +38,7 @@ class SessionController(
         current = current.copy(updatedAtMs = now)
         _state.update { it.copy(messages = TranscriptLogic.appendUser(it.messages, trimmed, now), running = true) }
         store.save(current)
-        handle = runner.start(trimmed, Path(current.folder)) { event ->
+        handle = runner.start(trimmed, Paths.get(current.folder)) { event ->
             scope.launch { onEvent(event) }
         }
     }

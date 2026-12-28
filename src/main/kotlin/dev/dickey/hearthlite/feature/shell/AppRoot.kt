@@ -24,6 +24,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import dev.dickey.hearthlite.data.SessionStore
 import dev.dickey.hearthlite.data.Settings
 import dev.dickey.hearthlite.data.SettingsStore
@@ -174,10 +176,10 @@ private fun SessionsSidebar(
     }
 }
 
-private val HearthSpaceS1 = androidx.compose.ui.unit.Dp(4.dp)
-private val HearthSpaceS2 = androidx.compose.ui.unit.Dp(8.dp)
-private val HearthSpaceS3 = androidx.compose.ui.unit.Dp(12.dp)
-private val HearthSpaceS4 = androidx.compose.ui.unit.Dp(16.dp)
+private val HearthSpaceS1 = 4.dp
+private val HearthSpaceS2 = 8.dp
+private val HearthSpaceS3 = 12.dp
+private val HearthSpaceS4 = 16.dp
 
 @Composable
 private fun SessionRow(session: Session, selected: Boolean, nowMs: Long, onSelect: (String) -> Unit) {

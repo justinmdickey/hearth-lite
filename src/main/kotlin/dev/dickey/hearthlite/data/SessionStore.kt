@@ -1,6 +1,7 @@
 package dev.dickey.hearthlite.data
 
 import dev.dickey.hearthlite.model.Session
+import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
@@ -13,11 +14,10 @@ class SessionStore(private val dir: Path) {
 
     fun list(): List<Session> {
         if (!Files.isDirectory(dir)) return emptyList()
-        return Files.list(dir).use { stream ->
-            stream.filter { it.fileName.toString().endsWith(".json") }
-                .mapNotNull { file -> runCatching { json.decodeFromString<Session>(Files.readString(file)) }.getOrNull() }
-                .sortedByDescending { it.updatedAtMs }
-        }
+        val files = dir.toFile().listFiles { file -> file.name.endsWith(".json") } ?: return emptyList()
+        return files
+            .mapNotNull { file -> runCatching { json.decodeFromString<Session>(Files.readString(file.toPath())) }.getOrNull() }
+            .sortedByDescending { it.updatedAtMs }
     }
 
     fun load(id: String): Session? =
